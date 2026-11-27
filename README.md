@@ -5,6 +5,9 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 > [!IMPORTANT]
 > Both builds are **strictly for Fujifilm X-E3 running official firmware `1.32`**. Verify your camera's firmware version before proceeding (hold **DISP/BACK** while turning the camera on).
 
+> [!CAUTION]
+> **Disclaimer — Use at Your Own Risk:** This is an unofficial, experimental firmware modification not affiliated with or endorsed by Fujifilm. Flashing or running custom firmware — especially modifying internal SPI NOR flash (`NOR autoload from SD`) — carries inherent risks, including data loss, unstable behavior, voiding your warranty, or permanently bricking your camera. **You assume full and sole responsibility for any damage or issues resulting from using these files.** Always create a full 128 MiB NOR backup and keep a tested Recovery SD card before making any changes.
+
 ---
 
 ## Builds in This Repository

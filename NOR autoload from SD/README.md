@@ -7,6 +7,8 @@ Once installed, turning the camera on normally (**`ON`** without holding any but
 - **with no SD card** or a regular SD card without FujiMod files — immediately boots **stock X-E3 1.32 firmware** without hanging.
 
 > [!CAUTION]
+> **Disclaimer — Use at Your Own Risk:** Modifying internal SPI NOR flash is an advanced, potentially destructive operation. Provided "as is" with no warranty — **you bear 100% of the responsibility for any damage, bricked hardware, or data loss.**
+>
 > **Mandatory safety checklist before installing:**
 > 1. **Charge the battery to 100%!** Losing power while rewriting subsector 0 of Block 0 can prevent normal flash boot until recovered via a Recovery SD card.
 > 2. **Create a full 128 MiB SPI NOR backup** (`XE3F_001.IMG` using [`V1 Standart`](../V1%20Standart/#creating-a-full-128-mib-internal-memory-backup)) and store it safely off-camera.

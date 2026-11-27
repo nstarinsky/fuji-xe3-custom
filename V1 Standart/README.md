@@ -5,6 +5,9 @@ Primary daily FujiMod build for **Fujifilm X-E3 (firmware 1.32)**. Includes a fu
 > [!IMPORTANT]
 > This build contains **no SPI NOR writing code whatsoever**. It is completely read-only with respect to internal flash and safe for testing, daily shooting, and creating full NOR backups.
 
+> [!CAUTION]
+> **Disclaimer — Use at Your Own Risk:** This is an unofficial firmware modification provided "as is", with no warranty of any kind. You are solely responsible for any risks, data loss, or issues that may occur on your camera.
+
 ---
 
 ## Included Mods (21)
