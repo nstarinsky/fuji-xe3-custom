@@ -1,0 +1,74 @@
+{
+  "af_xpp": {
+    "miss": "last_good"
+  },
+  "film-borders": {
+    "style": "instant"
+  },
+  "grain": {
+    "roughness": "off"
+  },
+  "films": {
+    "hidden": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "shutter": {
+    "mode": "mech"
+  },
+  "xe3_custom_slots": {
+    "auto_update": 1,
+    "active_slot": 1,
+    "c2": {
+      "grain": 0,
+      "highlight_half": -8,
+      "wb_red": 2,
+      "wb_blue": -4
+    },
+    "c3": {
+      "grain": 1,
+      "wb_red": 3,
+      "wb_blue": -6
+    }
+  },
+  "stock_choices": {
+    "current": {
+      "values": [
+        {
+          "setting": "film_simulation",
+          "value": "classic_neg"
+        },
+        {
+          "setting": "noise_reduction"
+        },
+        {
+          "setting": "image_quality",
+          "value": "ultra_fine_raw"
+        }
+      ]
+    },
+    "c2": {
+      "values": [
+        {
+          "setting": "film_simulation",
+          "value": "classic_neg"
+        }
+      ]
+    }
+  },
+  "xe3_tone_steps": {
+    "highlight_tenths": -40,
+    "shadow_tenths": 0
+  },
+  "mods": {
+    "hidden": []
+  },
+  "snap_focus": {
+    "distance_m": 0.3,
+    "enabled": false
+  }
+}

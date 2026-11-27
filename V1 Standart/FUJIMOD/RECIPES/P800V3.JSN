@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "name": "Portra 800 v3",
+  "author": "Ritchie Roesch",
+  "source_url": "https://fujixweekly.com/2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/",
+  "film_simulation": "Classic Chrome",
+  "dynamic_range": "dr400",
+  "white_balance": "kelvin",
+  "white_balance_red": -1,
+  "white_balance_blue": -3,
+  "highlight": -2,
+  "shadow": -0.5,
+  "color": 3,
+  "sharpness": -2,
+  "high_iso_nr": -4,
+  "clarity": -3,
+  "grain_roughness": "strong",
+  "grain_size": "large",
+  "color_chrome_effect": "strong",
+  "color_chrome_fx_blue": "weak",
+  "wb_kelvin": 6600
+}

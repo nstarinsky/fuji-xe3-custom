@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "Kodak Tri-X 400",
+  "author": "Anders Lindborg",
+  "source_url": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+  "film_simulation": "Acros+R",
+  "dynamic_range": "dr200",
+  "white_balance": "daylight",
+  "white_balance_red": 9,
+  "white_balance_blue": -9,
+  "highlight": 0,
+  "shadow": 3,
+  "color": 0,
+  "sharpness": 1,
+  "high_iso_nr": -4,
+  "clarity": 4,
+  "grain_roughness": "strong",
+  "grain_size": "large",
+  "color_chrome_effect": "strong",
+  "color_chrome_fx_blue": "off"
+}
