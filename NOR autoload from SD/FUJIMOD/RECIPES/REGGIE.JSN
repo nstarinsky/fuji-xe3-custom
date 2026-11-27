@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "Reggie's Portra",
+  "author": "Reggie Ballesteros",
+  "source_url": "https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/",
+  "film_simulation": "Classic Chrome",
+  "dynamic_range": "dr_auto",
+  "white_balance": "auto",
+  "white_balance_red": 2,
+  "white_balance_blue": -4,
+  "highlight": -1,
+  "shadow": -1,
+  "color": 2,
+  "sharpness": -2,
+  "high_iso_nr": -4,
+  "clarity": 0,
+  "grain_roughness": "weak",
+  "grain_size": "small",
+  "color_chrome_effect": "strong",
+  "color_chrome_fx_blue": "weak"
+}

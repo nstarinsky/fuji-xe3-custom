@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "name": "Tokyo Summer",
+  "author": "Jamie Chance",
+  "source_url": "https://jamiechancetravels.com/blog/my-fujifilm-jpeg-recipe-for-summer/",
+  "film_simulation": "Classic Negative",
+  "dynamic_range": "dr200",
+  "white_balance": "auto",
+  "white_balance_red": 2,
+  "white_balance_blue": -4,
+  "highlight": -1.5,
+  "shadow": 0,
+  "color": 3,
+  "sharpness": 2,
+  "high_iso_nr": -2,
+  "clarity": 0,
+  "grain_roughness": "off",
+  "grain_size": "small",
+  "color_chrome_effect": "off",
+  "color_chrome_fx_blue": "off",
+  "description": "X-E3 adaptation based on the published Summer Negative."
+}
