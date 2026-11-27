@@ -1,82 +1,82 @@
-# NOR autoload from SD (інсталятор автозапуску для Fujifilm X-E3 1.32)
+# NOR autoload from SD (Autostart Installer for Fujifilm X-E3 1.32)
 
-Пакет на базі **FujiMod v19** із додатковим модулем **`sd-autostart`**, який записує компактний завантажувач (stub) у **блок 0 внутрішньої SPI NOR** камери Fujifilm X-E3 (1.32).
+A **FujiMod v19** package with the **`sd-autostart`** module, which installs a compact boot stub into **Block 0 of the internal SPI NOR** on Fujifilm X-E3 (firmware 1.32).
 
-Після інсталяції камера при звичайному ввімкненні (**`ON`** без комбінації кнопок):
-- **із сумісною SD-карткою** (`FAT32 + MBR`, `ffsys.bin` + `ffboot.bin` + `FMPATCH.BIN`) — автоматично завантажує **FujiMod**;
-- **без SD-картки** або зі звичайною SD-карткою без файлів моду — миттєво завантажує **стокову прошивку X-E3 1.32** (без зависань).
+Once installed, turning the camera on normally (**`ON`** without holding any buttons):
+- **with a compatible SD card** (`FAT32 + MBR` with `ffsys.bin` + `ffboot.bin` + `FMPATCH.BIN`) — automatically boots **FujiMod**;
+- **with no SD card** or a regular SD card without FujiMod files — immediately boots **stock X-E3 1.32 firmware** without hanging.
 
 > [!CAUTION]
-> **Обов'язково перед інсталяцією:**
-> 1. **Заряди батарею на 100%!** Втрата живлення під час перезапису підсектора 0 блока 0 може зробити камеру нездатною стартувати з флешу без Recovery SD-картки.
-> 2. **Зроби повний 128 МіБ бекап SPI NOR** (`XE3F_001.IMG` через [`V1 Standart`](../V1%20Standart/#як-зробити-повний-бекап-внутрішньої-памяті-128-міб)) і збережи його на комп'ютері.
-> 3. **Підготуй окрему Recovery SD-картку** (`FAT32 + MBR` із файлами [`V1 Standart`](../V1%20Standart/)) і переконайся, що камера з неї стартує через `Fn1 + заднє колесо + ON`. У режимі відновлення (**Boot ROM Mode 0**) блок 0 взагалі не виконується.
-> 4. Переконайся, що на камері встановлена офіційна прошивка **X-E3 `1.32`**.
+> **Mandatory safety checklist before installing:**
+> 1. **Charge the battery to 100%!** Losing power while rewriting subsector 0 of Block 0 can prevent normal flash boot until recovered via a Recovery SD card.
+> 2. **Create a full 128 MiB SPI NOR backup** (`XE3F_001.IMG` using [`V1 Standart`](../V1%20Standart/#creating-a-full-128-mib-internal-memory-backup)) and store it safely off-camera.
+> 3. **Keep a separate Recovery SD card** (`FAT32 + MBR` with [`V1 Standart`](../V1%20Standart/) files) and verify that `Fn1 + rear dial + ON` boots from it. In recovery mode (**Boot ROM Mode 0**), Block 0 is never executed.
+> 4. Confirm the camera is running official **X-E3 firmware `1.32`**.
 
 ---
 
-## Як працює захист (opt-in)
+## Opt-In Safety Mechanism
 
-Модуль `sd-autostart` діє лише за явною командою у файлі `FUJIMOD/SETTINGS.JSN`:
-- `"sd_autostart": {"enabled": true}` — встановити (або оновити) автозапуск у блок 0 SPI NOR (у цьому пакеті вже прописано в `FUJIMOD/SETTINGS.JSN`);
-- `"sd_autostart": {"enabled": false}` — видалити автозапуск і повернути оригінальну інструкцію переходу в блоці 0 (повний відкат до стоку);
-- секції `sd_autostart` немає — модуль нічого не записує у флеш.
+The `sd-autostart` module only touches flash when explicitly instructed in `FUJIMOD/SETTINGS.JSN`:
+- `"sd_autostart": {"enabled": true}` — install (or update) the autostart stub in SPI NOR Block 0 (already pre-enabled in this folder's `FUJIMOD/SETTINGS.JSN`);
+- `"sd_autostart": {"enabled": false}` — uninstall autostart and restore the original Block 0 branch instruction (full rollback to stock);
+- `sd_autostart` omitted — the module does not write to flash at all.
 
-Перед будь-яким записом модуль перевіряє контрольні суми (CRC32) усього блока 0, щоб унеможливити запис у невідому або пошкоджену прошивку.
+Before writing, the installer verifies the CRC32 of the entire Block 0 to ensure it never modifies an unknown or corrupted firmware image.
 
 ---
 
-## Покрокова інсталяція
+## Step-by-Step Installation
 
-1. Підготуй SD-картку **SDHC ≤ 32 ГБ** у форматі **`FAT32` + `MBR`** (див. [головний `README.md`](../README.md#вимоги-та-підготовка-sd-картки)).
-2. Скопіюй у корінь SD-картки всі файли з папки `NOR autoload from SD/`:
+1. Prepare an **SDHC ≤ 32 GB** card formatted as **`FAT32` + `MBR`** (see [SD Card Requirements](../README.md#sd-card-requirements--preparation)).
+2. Copy all files from `NOR autoload from SD/` directly to the root of the SD card:
    - `ffboot.bin`
    - `ffsys.bin`
    - `FMPATCH.BIN`
-   - папку `FUJIMOD/` (переконайся, що в `FUJIMOD/SETTINGS.JSN` є `"sd_autostart": { "enabled": true }`).
-3. Встав картку у вимкнену камеру та запусти FujiMod комбінацією кнопок:
-   **`Fn1` + натиснути заднє колесо + `ON`**.
-4. Через **~5 секунд** після запуску на екрані з'явиться повідомлення:
+   - `FUJIMOD/` folder (verify `FUJIMOD/SETTINGS.JSN` contains `"sd_autostart": { "enabled": true }`).
+3. Insert the card into the powered-off camera and launch FujiMod using the button combo:
+   **`Fn1` + press rear command dial + `ON`**.
+4. About **5 seconds** after boot, the screen will display:
    **`INSTALLING AUTOSTART / DO NOT TURN OFF THE CAMERA`**.
-   **НЕ ВИМИКАЙ КАМЕРУ І НЕ ВИТЯГАЙ БАТАРЕЮ/КАРТКУ!**
-5. За кілька секунд з'явиться **`AUTOSTART INSTALLED`**, після чого повідомлення зникне.
-6. Вимкни камеру, відкрий картку на комп'ютері та перевір звіт у файлі **`FUJIMOD/AUTOSTRT.TXT`** — має бути:
-   - `BEFORE STOCK` (або `BEFORE INSTALLED` при оновленні)
+   **DO NOT turn off the camera or remove the battery/card!**
+5. After a few seconds, **`AUTOSTART INSTALLED`** will appear and then clear.
+6. Power off the camera, inspect the card on your computer, and verify **`FUJIMOD/AUTOSTRT.TXT`** reports:
+   - `BEFORE STOCK` (or `BEFORE INSTALLED` when updating)
    - `AFTER INSTALLED`
    - `RESULT 0`
-7. Перевір роботу:
-   - увімкни камеру **без SD-картки** звичайним `ON` → має завантажитись стокова X-E3 1.32;
-   - увімкни камеру **з SD-карткою** звичайним `ON` → має автоматично завантажитись FujiMod.
+7. Test both boot paths:
+   - power on **without an SD card** (normal `ON`) → stock X-E3 1.32 should boot;
+   - power on **with the SD card** (normal `ON`) → FujiMod should boot automatically.
 
-### Що зробити одразу після встановлення
-Після того як автозапуск встановлено і перевірено, **перейди на щоденну збірку [`V1 Standart`](../V1%20Standart/)**: заміни на SD-картці файл `FMPATCH.BIN` файлом із `V1 Standart/FMPATCH.BIN` та прибери `"sd_autostart"` із `FUJIMOD/SETTINGS.JSN`. Автозапуск у камері залишиться активним, а на картці не буде коду запису у флеш.
+### Immediately After Installation
+Once autostart is installed and verified, **switch your daily SD card to [`V1 Standart`](../V1%20Standart/)**: replace `FMPATCH.BIN` with `V1 Standart/FMPATCH.BIN` and remove `"sd_autostart"` from `FUJIMOD/SETTINGS.JSN`. Autostart remains active in the camera's Block 0, while your daily card carries zero flash-writing code.
 
 ---
 
-## Як видалити автозапуск (відкат у 100% сток)
+## Uninstalling Autostart (Full Rollback to Stock)
 
-1. Скопіюй `NOR autoload from SD/FMPATCH.BIN` у корінь SD-картки (разом із `ffboot.bin`, `ffsys.bin`).
-2. У `FUJIMOD/SETTINGS.JSN` зміни значення на:
+1. Copy `NOR autoload from SD/FMPATCH.BIN` to the root of the SD card (alongside `ffboot.bin` and `ffsys.bin`).
+2. Edit `FUJIMOD/SETTINGS.JSN` to set:
    ```json
    "sd_autostart": {
      "enabled": false
    }
    ```
-3. Увімкни камеру (звичайним `ON` або через `Fn1 + заднє колесо + ON`) і дочекайся повідомлення про завершення видалення.
-4. Перевір `FUJIMOD/AUTOSTRT.TXT` — має бути `BEFORE INSTALLED`, `AFTER REMOVED`, `RESULT 0`.
-5. Камера повністю повернена до стокового запуску.
+3. Turn on the camera (normal `ON` or `Fn1 + rear dial + ON`) and wait for the uninstall message to finish.
+4. Check `FUJIMOD/AUTOSTRT.TXT` — it should report `BEFORE INSTALLED`, `AFTER REMOVED`, `RESULT 0`.
+5. The camera is now completely restored to stock boot behavior.
 
 ---
 
-## Якщо щось пішло не так (аварійне відновлення)
+## Emergency Recovery
 
-- Завантаження через **`Fn1` + заднє колесо + `ON`** запускає апаратний **Boot ROM Mode 0**, який **взагалі не читає блок 0 SPI NOR** і стартує безпосередньо з `ffsys.bin` + `ffboot.bin` на Recovery SD-картці.
-- Через Recovery SD-картку завжди можна виконати відкат (`"sd_autostart": {"enabled": false}`) або перезавантажити камеру в робоче середовище.
+- Holding **`Fn1` + rear command dial + `ON`** enters hardware **Boot ROM Mode 0**, which **completely bypasses SPI NOR Block 0** and boots directly from `ffsys.bin` + `ffboot.bin` on your Recovery SD card.
+- From the Recovery SD card, you can always roll back (`"sd_autostart": {"enabled": false}`) or boot normally.
 
 ---
 
-## Контрольні суми (SHA-256)
+## Checksums (SHA-256)
 
-- `FMPATCH.BIN` (`602 680` B): `1b2329c826a6c936239fb8c8bd9c3f68f2f18239e1840f33dff06452ffbe5f37`
-- `ffboot.bin` (`71 680` B): `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db`
-- `ffsys.bin` (`2 048` B): `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7`
+- `FMPATCH.BIN` (`602,680` B): `1b2329c826a6c936239fb8c8bd9c3f68f2f18239e1840f33dff06452ffbe5f37`
+- `ffboot.bin` (`71,680` B): `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db`
+- `ffsys.bin` (`2,048` B): `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7`

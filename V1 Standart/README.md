@@ -1,46 +1,46 @@
-# V1 Standart (FujiMod v19 для Fujifilm X-E3 1.32)
+# V1 Standart (FujiMod v19 for Fujifilm X-E3 1.32)
 
-Основна щоденна збірка FujiMod для **Fujifilm X-E3 (прошивка 1.32)**. Містить повний пакет із **21 моду**, готове базове налаштування камери (`SETUP.JSN`), попередньо налаштований `SETTINGS.JSN` та **8 JPEG-рецептів**.
+Primary daily FujiMod build for **Fujifilm X-E3 (firmware 1.32)**. Includes a full bundle of **21 mods**, a ready-to-use base camera configuration (`SETUP.JSN`), preconfigured `SETTINGS.JSN`, and **8 JPEG recipes**.
 
 > [!IMPORTANT]
-> У цій збірці **немає жодного коду запису у внутрішню пам'ять (SPI NOR)**. Вона повністю безпечна для тестування, щоденної зйомки та зняття бекапу флеш-пам'яті.
+> This build contains **no SPI NOR writing code whatsoever**. It is completely read-only with respect to internal flash and safe for testing, daily shooting, and creating full NOR backups.
 
 ---
 
-## Що входить у збірку (21 мод)
+## Included Mods (21)
 
-### Плівки, колір і рецепти
-- **`film-sims`** — нові симуляції плівки: `ETERNA`, `Classic Neg.`, `ETERNA Bleach Bypass`, `Nostalgic Neg.`, `REALA ACE`, `Neutral`, `Warm Chrome (Leica X)`.
-- **`card-films`** — підтримка завантаження додаткових користувацьких плівок із картки пам'яті (`FUJIMOD/FILMS`).
-- **`hide-films`** — приховування непотрібних плівок зі списку вибору.
-- **`recipes`** — імпорт рецептів із `FUJIMOD/RECIPES/` у користувацькі слоти `C1–C7` одним кроком, включно з автооновленням слотів (`AUTO UPDATE CUSTOM SETTING`) та коректним збереженням `I.Q.`-параметрів і `WB SHIFT R/B`.
-- **`tone-steps`** — розширений крок регулювання `HIGHLIGHT TONE` та `SHADOW TONE` (із півкроками).
-- **`color-chrome`** — `Color Chrome Effect` та `Color Chrome FX Blue`.
-- **`film-grain`** — налаштування зерна (розмір і сила).
-- **`clarity`** — регулювання мікроконтрасту `CLARITY`.
-- **`noise-reduction`** — розширений діапазон шумозаглушення (до `-5` / `-6`).
-- **`jpeg-max`** — режим якості **`ULTRA FINE`** (+ `ULTRA FINE + RAW`).
+### Film Simulations, Color & Recipes
+- **`film-sims`** — adds `ETERNA`, `Classic Neg.`, `ETERNA Bleach Bypass`, `Nostalgic Neg.`, `REALA ACE`, `Neutral`, and `Warm Chrome (Leica X)`.
+- **`card-films`** — loads additional custom film profiles from the SD card (`FUJIMOD/FILMS`).
+- **`hide-films`** — hides unused film simulations from the selection menu.
+- **`recipes`** — one-step recipe import from `FUJIMOD/RECIPES/` into custom slots `C1–C7`, including `AUTO UPDATE CUSTOM SETTING` and proper persistence of `I.Q.` settings and `WB SHIFT R/B`.
+- **`tone-steps`** — extended `HIGHLIGHT TONE` and `SHADOW TONE` control with half-step increments.
+- **`color-chrome`** — `Color Chrome Effect` and `Color Chrome FX Blue`.
+- **`film-grain`** — expanded grain size and roughness controls.
+- **`clarity`** — `CLARITY` micro-contrast adjustment.
+- **`noise-reduction`** — extended noise reduction range (down to `-5` / `-6`).
+- **`jpeg-max`** — **`ULTRA FINE`** JPEG quality mode (+ `ULTRA FINE + RAW`).
 
-### Творчі ефекти
-- **`halation`** — ефекти `HALATION` (ореоли на яскравих джерелах світла) та `MIST` (дифузійний фільтр).
-- **`film-borders`** — плівкові рамки (`INSTANT`, 35 мм тощо; глобальне налаштування).
-- **`date-stamp`** — вдруковування дати на знімок у стилі плівкових камер (глобальне налаштування).
+### Creative Effects
+- **`halation`** — `HALATION` (warm highlight glow) and `MIST` diffusion filter effects.
+- **`film-borders`** — film border overlays (`INSTANT`, 35mm, etc.; global setting).
+- **`date-stamp`** — classic film-camera date imprint (global setting).
 
-### Зйомка, автофокус і зручність
-- **`snap-focus`** — швидкий зонний фокус (`SNAP FOCUS`) на задану дистанцію.
-- **`af`** — покращена поведінка автофокусу при промаху (у `SETTINGS.JSN` виставлено `last_good`).
-- **`auto-lever-movie`** — перепризначення важеля `AUTO` для швидкого переходу у відеорежим.
-- **`shutter-sound`** — керування звуком затвора.
-- **`date-folders`** — автоматичне сортування знімків по папках із датою.
-- **`menu-order`** — упорядкування пунктів меню FujiMod у штатному інтерфейсі.
+### Shooting, AF & Usability
+- **`snap-focus`** — quick zone-focus (`SNAP FOCUS`) at a preset distance.
+- **`af`** — improved AF miss behavior (configured to `last_good` in `SETTINGS.JSN`).
+- **`auto-lever-movie`** — repurposes the `AUTO` lever for instant movie mode switching.
+- **`shutter-sound`** — custom shutter sound control.
+- **`date-folders`** — automatically organizes photos into date-based folders.
+- **`menu-order`** — organizes FujiMod entries cleanly inside the native menu.
 
-### Сервіс і діагностика
-- **`internal-data-backup`** — повне резервне копіювання внутрішньої SPI NOR (`134 217 728` байтів = рівно 128 МіБ) із виправленим багом стокової функції `flash_read` (`0xc5d5bc`), яка раніше обривала дамп на 1023/1024 блоці.
-- **`boot-source`** — індикатор джерела завантаження (SD чи сток) у меню.
+### Service & Diagnostics
+- **`internal-data-backup`** — full 128 MiB SPI NOR backup (`134,217,728` bytes) with a fix for the stock X-E3 `flash_read` (`0xc5d5bc`) boundary bug that previously aborted at block 1023/1024.
+- **`boot-source`** — shows the current boot source (SD vs. stock) in the menu.
 
 ---
 
-## Готові рецепти у `FUJIMOD/RECIPES/`
+## Preloaded Recipes (`FUJIMOD/RECIPES/`)
 
 1. `TOKYO.JSN` — **Tokyo Summer** (Jamie Chance)
 2. `REGGIE.JSN` — **Reggie's Portra** (Reggie Ballesteros)
@@ -53,34 +53,34 @@
 
 ---
 
-## Встановлення та запуск
+## Installation & Booting
 
-1. Підготуй SD-картку **SDHC ≤ 32 ГБ** у форматі **`FAT32` + `MBR`** (детальна інструкція в [головному `README.md`](../README.md#вимоги-та-підготовка-sd-картки)).
-2. Скопіюй **у корінь SD-картки** всі файли з цієї папки:
+1. Prepare an **SDHC ≤ 32 GB** card formatted as **`FAT32` + `MBR`** (see [SD Card Requirements](../README.md#sd-card-requirements--preparation)).
+2. Copy everything from this folder **directly into the root of the SD card**:
    - `ffboot.bin`
    - `ffsys.bin`
    - `FMPATCH.BIN`
-   - папку `FUJIMOD/`
-3. Запусти камеру:
-   - **Якщо автозапуск NOR ще НЕ встановлено:** затисни **`Fn1`** + натисни **заднє колесо** + переведи вимикач у **`ON`**.
-   - **Якщо автозапуск NOR уже встановлено:** просто увімкни камеру звичайним **`ON`**.
+   - `FUJIMOD/` folder
+3. Power on the camera:
+   - **Without NOR autostart installed:** hold **`Fn1`** + press the **rear command dial** + flip the power switch to **`ON`**.
+   - **With NOR autostart already installed:** simply turn the camera **`ON`** normally.
 
 > [!TIP]
-> Якщо ти вже маєш налаштовану картку і хочеш лише оновити збірку без втрати власних параметрів — заміни на картці тільки файл **`/FMPATCH.BIN`**, а свою папку `FUJIMOD/` залиш без змін.
+> If you already have a working card and only want to update the build while keeping your settings, replace only **`/FMPATCH.BIN`** and leave your existing `FUJIMOD/` folder untouched.
 
 ---
 
-## Як зробити повний бекап внутрішньої пам'яті (128 МіБ)
+## Creating a Full 128 MiB Internal Memory Backup
 
-1. Переконайся, що батарея заряджена і на картці є ≥ 200 МБ вільного місця.
-2. Зайди в **`SET UP → BACK UP INTERNAL DATA`** і підтвердь запуск.
-3. Не вимикай камеру до повідомлення **`DONE`** (покаже CRC32 образу).
-4. Збережи файл **`XE3F_001.IMG`** (`134 217 728` байтів) із кореня SD-картки у надійному місці.
+1. Make sure the battery is charged and the SD card has at least 200 MB of free space.
+2. Go to **`SET UP → BACK UP INTERNAL DATA`** and confirm.
+3. Do not power off the camera until **`DONE`** appears on screen (with the image CRC32).
+4. Copy **`XE3F_001.IMG`** (`134,217,728` bytes) from the root of the SD card to a safe location.
 
 ---
 
-## Контрольні суми (SHA-256)
+## Checksums (SHA-256)
 
-- `FMPATCH.BIN` (`594 444` B): `9d16d3907bf370d81fd4ee6d5ed29f2f634230b281123db27ff99cbe942113a7`
-- `ffboot.bin` (`71 680` B): `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db`
-- `ffsys.bin` (`2 048` B): `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7`
+- `FMPATCH.BIN` (`594,444` B): `9d16d3907bf370d81fd4ee6d5ed29f2f634230b281123db27ff99cbe942113a7`
+- `ffboot.bin` (`71,680` B): `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db`
+- `ffsys.bin` (`2,048` B): `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7`

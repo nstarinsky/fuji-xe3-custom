@@ -1,57 +1,57 @@
-# Fuji X-E3 Custom (FujiMod для Fujifilm X-E3 1.32)
+# Fuji X-E3 Custom (FujiMod for Fujifilm X-E3 1.32)
 
-Готові та перевірені на фізичній камері **Fujifilm X-E3 (прошивка 1.32)** збірки FujiMod для запуску з SD-картки, набір рецептів та опціональний інсталятор автозапуску з внутрішньої пам'яті SPI NOR.
+Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware 1.32)** for SD-card booting, including a curated set of film recipes and an optional SPI NOR autostart installer.
 
 > [!IMPORTANT]
-> Обидві збірки призначені **виключно для Fujifilm X-E3 із офіційною прошивкою `1.32`**. Перед використанням перевір версію прошивки камери (утримуй **DISP/BACK** під час увімкнення).
+> Both builds are **strictly for Fujifilm X-E3 running official firmware `1.32`**. Verify your camera's firmware version before proceeding (hold **DISP/BACK** while turning the camera on).
 
 ---
 
-## Збірки в репозиторії
+## Builds in This Repository
 
-| Папка | Призначення | Запис у NOR | Коли використовувати |
+| Folder | Purpose | Writes to NOR | When to Use |
 | --- | --- | --- | --- |
-| [**`V1 Standart/`**](V1%20Standart/) | Основна щоденна збірка FujiMod v19 (21 мод + 8 рецептів + виправлений 128 МіБ бекап NOR) | **Ні** (повністю read-only) | Для першого запуску, створення бекапу `XE3F_001.IMG` і **щоденної зйомки** |
-| [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | Одноразовий інсталятор/деінсталятор автозапуску FujiMod з SD-картки у блок 0 SPI NOR | **Так** (opt-in через `SETTINGS.JSN`) | Один раз, щоб камера вмикалась у FujiMod звичайним **ON** без комбінації кнопок (або для відкату назад у сток) |
+| [**`V1 Standart/`**](V1%20Standart/) | Primary daily FujiMod v19 build (21 mods + 8 recipes + fixed 128 MiB NOR backup) | **No** (completely read-only) | First boot, creating the full `XE3F_001.IMG` backup, and **daily shooting** |
+| [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | One-time installer/uninstaller for SD-card autostart in SPI NOR Block 0 | **Yes** (opt-in via `SETTINGS.JSN`) | Once, so the camera boots into FujiMod on a normal **ON** switch without holding buttons (or to roll back to stock) |
 
 ---
 
-## Вимоги та підготовка SD-картки
+## SD Card Requirements & Preparation
 
-Завантажувач камери (**X-Processor Pro Boot ROM**) дуже вимогливий до формату SD-картки. Якщо картка не відповідає вимогам нижче, камера її проігнорує і завантажить стокову прошивку.
+The camera's **X-Processor Pro Boot ROM** is strict about SD card formatting. If a card does not meet the requirements below, the camera will ignore it and boot stock firmware.
 
-### 1. Яку картку обрати
-- **Рекомендовано:** якісна **SDHC-картка до 32 ГБ** (наприклад, 8 / 16 / 32 ГБ, UHS-I).
-- **Файлова система:** обов'язково **`FAT32`** (або `FAT16`).
-- **Таблиця розділів:** обов'язково **`MBR` (Master Boot Record)**.
-- **НЕ підходять:** **`exFAT`** та **`GPT` (GUID Partition Table)** — Boot ROM X-E3 не монтує `exFAT` і розділи GPT, тому на SDXC-картках 64+ ГБ «з коробки» завантаження з SD не спрацює (картки 64+ ГБ потрібно спеціально переформатовувати в `FAT32` + `MBR`, але для надійності краще брати **SDHC ≤ 32 ГБ**).
+### 1. Choosing a Card
+- **Recommended:** a reliable **SDHC card up to 32 GB** (e.g., 8 / 16 / 32 GB, UHS-I).
+- **File system:** must be **`FAT32`** (or `FAT16`).
+- **Partition scheme:** must be **`MBR` (Master Boot Record)**.
+- **Not supported:** **`exFAT`** and **`GPT` (GUID Partition Table)** — the X-E3 Boot ROM does not mount `exFAT` or GPT partitions. Out-of-the-box SDXC cards (64+ GB) will not boot unless explicitly reformatted to `FAT32` + `MBR`, so **SDHC ≤ 32 GB** is strongly recommended for reliability.
 
-### 2. Як правильно відформатувати картку
-- **Найпростіший спосіб для SDHC ≤ 32 ГБ:** відформатуй картку безпосередньо в камері (`SET UP → USER SETTING → FORMAT`), а потім на комп'ютері скопіюй файли в корінь картки.
-- **macOS (Термінал):**
-  1. Дізнайся номер диска (`diskutil list` — уважно перевір, щоб це була саме SD-картка!).
-  2. Виконай:
+### 2. Formatting the Card
+- **Easiest method (SDHC ≤ 32 GB):** format the card in-camera (`SET UP → USER SETTING → FORMAT`), then copy the FujiMod files to the root of the card on your computer.
+- **macOS (Terminal):**
+  1. Find your SD card device (`diskutil list` — double-check the disk identifier!).
+  2. Run:
      ```sh
      diskutil eraseDisk FAT32 FUJIMOD MBRFormat /dev/diskN
      ```
-- **macOS (Disk Utility):** обери саме фізичний пристрій картки (`View → Show All Devices`) → **Erase** → Format: **`MS-DOS (FAT)`**, Scheme: **`Master Boot Record`**.
-- **Windows:** для карт ≤ 32 ГБ — стандартне форматування у **`FAT32`** (схема розділів **MBR**). Для карт > 32 ГБ знадобиться утиліта на кшталт **Rufus** (*Non bootable*, *MBR*, *Large FAT32*) або **GUIFormat**.
+- **macOS (Disk Utility):** select the physical card device (`View → Show All Devices`) → **Erase** → Format: **`MS-DOS (FAT)`**, Scheme: **`Master Boot Record`**.
+- **Windows:** for cards ≤ 32 GB, standard **`FAT32`** format with **MBR**. For cards > 32 GB, use **Rufus** (*Non bootable*, *MBR*, *Large FAT32*) or **GUIFormat**.
 
 > [!WARNING]
-> **Не форматуй картку в камері після копіювання FujiMod!** Вбудоване форматування стирає `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` і папку `FUJIMOD/` (разом із твоїми налаштуваннями та рецептами). Щоб звільнити місце, видаляй фото через меню відтворення (`ERASE → ALL FRAMES`) або видаляй вміст папки `DCIM/` на комп'ютері.
+> **Do not format the card in-camera after copying FujiMod!** In-camera formatting wipes `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN`, and the `FUJIMOD/` folder (including your settings and recipes). To free up space, delete photos via Playback (`ERASE → ALL FRAMES`) or clear `DCIM/` on your computer.
 
-### 3. Структура файлів у корені SD-картки
-Усі файли з обраної папки (`V1 Standart/` або `NOR autoload from SD/`) потрібно скопіювати **безпосередньо в корінь SD-картки** (не в підпапку):
+### 3. Root File Layout
+Copy all contents from your chosen build folder (`V1 Standart/` or `NOR autoload from SD/`) **directly into the root of the SD card** (not inside a subfolder):
 
 ```text
 SD_CARD/
-├── ffboot.bin          # Завантажувач другого етапу SD Boot v2 (71 680 B)
-├── ffsys.bin           # Заголовок та перевірочний образ Boot ROM (2 048 B)
-├── FMPATCH.BIN         # Збірка модів FujiMod для X-E3 1.32
+├── ffboot.bin          # SD Boot v2 second-stage loader (71,680 B)
+├── ffsys.bin           # Boot ROM header & verification image (2,048 B)
+├── FMPATCH.BIN         # FujiMod build for X-E3 1.32
 └── FUJIMOD/
-    ├── SETTINGS.JSN    # Налаштування модів, C1–C7 слоти та плівки
-    ├── SETUP.JSN       # Базове налаштування кнопок, Q-меню та профілю
-    └── RECIPES/        # 8 готових JPEG-рецептів для імпорту в C1–C7
+    ├── SETTINGS.JSN    # Mod settings, C1–C7 custom slots & film selections
+    ├── SETUP.JSN       # Base camera button, Q-menu & profile setup
+    └── RECIPES/        # 8 ready-to-import JPEG recipes for C1–C7
         ├── HIGHEND.JSN
         ├── LASTROLL.JSN
         ├── P800HARM.JSN
@@ -62,46 +62,46 @@ SD_CARD/
         └── YINYANG.JSN
 ```
 
-### 4. Поведінка камери з різними картками (після встановлення автозапуску)
-| Стан SD-слота при звичайному ввімкненні (`ON`) | Що завантажиться |
+### 4. Camera Boot Behavior (After Installing Autostart)
+| SD Slot State on Normal Power-On (`ON`) | What Boots |
 | --- | --- |
-| Картка `FAT32 + MBR` із `ffsys.bin` + `ffboot.bin` + `FMPATCH.BIN` | **Автоматично запускається FujiMod** |
-| Звичайна SD-картка (без `ffsys.bin`/`ffboot.bin` або у `exFAT`) | **Стокова прошивка X-E3 1.32** |
-| Камера ввімкнена **без SD-картки** | **Стокова прошивка X-E3 1.32** |
+| `FAT32 + MBR` card with `ffsys.bin` + `ffboot.bin` + `FMPATCH.BIN` | **Automatically boots FujiMod** |
+| Regular SD card (without `ffsys.bin`/`ffboot.bin`, or `exFAT`) | **Stock X-E3 1.32 firmware** |
+| Camera powered on **with no SD card inserted** | **Stock X-E3 1.32 firmware** |
 
 ---
 
-## Покроковий порядок дій (рекомендований)
+## Recommended Step-by-Step Workflow
 
-### Крок 1. Перший запуск із [`V1 Standart`](V1%20Standart/)
-1. Підготуй SD-картку (`FAT32 + MBR`) і скопіюй у її корінь усі файли з папки [`V1 Standart/`](V1%20Standart/).
-2. Встав картку у вимкнену камеру.
-3. Запусти режим завантаження з SD: **затисни `Fn1`**, **натисни заднє колесо керування** (як кнопку) і, утримуючи обидві кнопки, **переведи вимикач у `ON`**.
-4. Камера завантажить FujiMod. Перевірити активність можна в меню **`SET UP → BOOT SOURCE`** (має показувати завантаження з SD) або за наявністю нових симуляцій плівки (наприклад, `CLASSIC Neg.`).
+### Step 1. First Boot with [`V1 Standart`](V1%20Standart/)
+1. Prepare a `FAT32 + MBR` SD card and copy all files from [`V1 Standart/`](V1%20Standart/) to its root.
+2. Insert the card into the powered-off camera.
+3. Trigger SD boot: **hold `Fn1`**, **press the rear command dial** (click it in), and while holding both, **flip the power switch to `ON`**.
+4. The camera will boot into FujiMod. Verify it is active via **`SET UP → BOOT SOURCE`** (should show SD boot) or by checking for added film simulations (e.g., `CLASSIC Neg.`).
 
-### Крок 2. Повний бекап внутрішньої пам'яті (128 МіБ)
-Перш ніж робити будь-які зміни в NOR, обов'язково зніми повну резервну копію:
-1. Переконайся, що на SD-картці є щонайменше **200 МБ** вільного місця, а батарея заряджена.
-2. У меню FujiMod перейди в **`SET UP → BACK UP INTERNAL DATA`** і запусти резервне копіювання.
-3. Дочекайся завершення (`DONE` + виведення CRC32). У корені картки з'явиться файл **`XE3F_001.IMG`** розміром рівно **`134 217 728` байтів (128 МіБ)**.
-4. Перенеси `XE3F_001.IMG` на комп'ютер і в хмару/надійне сховище.
+### Step 2. Create a Full 128 MiB Internal Memory Backup
+Before making any changes to SPI NOR, always create a full backup:
+1. Ensure the SD card has at least **200 MB** of free space and the battery is charged.
+2. Open **`SET UP → BACK UP INTERNAL DATA`** and start the backup.
+3. Wait until it finishes with **`DONE`** and displays the CRC32. A file named **`XE3F_001.IMG`** of exactly **`134,217,728` bytes (128 MiB)** will be saved in the root of the card.
+4. Copy `XE3F_001.IMG` to your computer and a safe cloud/off-device backup.
 
-### Крок 3 (опціонально). Встановлення автозапуску через [`NOR autoload from SD`](NOR%20autoload%20from%20SD/)
-Якщо хочеш, щоб FujiMod запускався при звичайному ввімкненні **ON** без затискання кнопок:
-1. Виконай інструкцію з [**`NOR autoload from SD/README.md`**](NOR%20autoload%20from%20SD/README.md).
-2. Перевір у `FUJIMOD/AUTOSTRT.TXT`, що інсталяція завершилась із `AFTER INSTALLED` і `RESULT 0`.
-3. Переконайся, що камера вмикається у FujiMod з карткою та у сток без картки.
+### Step 3 (Optional). Install Autostart via [`NOR autoload from SD`](NOR%20autoload%20from%20SD/)
+If you want FujiMod to launch automatically on normal **ON** without holding buttons:
+1. Follow the instructions in [**`NOR autoload from SD/README.md`**](NOR%20autoload%20from%20SD/README.md).
+2. Confirm in `FUJIMOD/AUTOSTRT.TXT` that installation finished with `AFTER INSTALLED` and `RESULT 0`.
+3. Verify that the camera boots FujiMod with the SD card inserted and boots stock without a card.
 
-### Крок 4. Повернення на [`V1 Standart`](V1%20Standart/) для щоденної роботи
-Після успішного встановлення автозапуску **заміни `FMPATCH.BIN`** на SD-картці файлом із [`V1 Standart/FMPATCH.BIN`](V1%20Standart/) (і прибери секцію `sd_autostart` із `FUJIMOD/SETTINGS.JSN`). Так на твоїй щоденній картці взагалі не буде коду запису у флеш-пам'ять.
+### Step 4. Switch Back to [`V1 Standart`](V1%20Standart/) for Daily Use
+Once autostart is installed and verified, **replace `FMPATCH.BIN`** on your SD card with [`V1 Standart/FMPATCH.BIN`](V1%20Standart/) (and remove the `sd_autostart` section from `FUJIMOD/SETTINGS.JSN`). That way, your daily card contains no NOR-writing code at all.
 
 ---
 
-## Контрольні суми (SHA-256)
+## Checksums (SHA-256)
 
-| Файл | Розмір | SHA-256 |
+| File | Size | SHA-256 |
 | --- | ---: | --- |
-| `V1 Standart/FMPATCH.BIN` | `594 444` B | `9d16d3907bf370d81fd4ee6d5ed29f2f634230b281123db27ff99cbe942113a7` |
-| `NOR autoload from SD/FMPATCH.BIN` | `602 680` B | `1b2329c826a6c936239fb8c8bd9c3f68f2f18239e1840f33dff06452ffbe5f37` |
-| `ffboot.bin` (однаковий в обох) | `71 680` B | `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db` |
-| `ffsys.bin` (однаковий в обох) | `2 048` B | `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7` |
+| `V1 Standart/FMPATCH.BIN` | `594,444` B | `9d16d3907bf370d81fd4ee6d5ed29f2f634230b281123db27ff99cbe942113a7` |
+| `NOR autoload from SD/FMPATCH.BIN` | `602,680` B | `1b2329c826a6c936239fb8c8bd9c3f68f2f18239e1840f33dff06452ffbe5f37` |
+| `ffboot.bin` (identical in both) | `71,680` B | `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db` |
+| `ffsys.bin` (identical in both) | `2,048` B | `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7` |
