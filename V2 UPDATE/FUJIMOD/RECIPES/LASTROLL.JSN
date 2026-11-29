@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "Last Summer Roll",
+  "author": "De Luca Emanuele",
+  "source_url": "https://filmsimrecipes.com/project/last-summer-roll/",
+  "film_simulation": "Classic Negative",
+  "dynamic_range": "dr400",
+  "white_balance": "auto",
+  "white_balance_red": 3,
+  "white_balance_blue": -5,
+  "highlight": -2,
+  "shadow": 0.5,
+  "color": 4,
+  "sharpness": 0,
+  "high_iso_nr": -4,
+  "clarity": 0,
+  "grain_roughness": "weak",
+  "grain_size": "small",
+  "color_chrome_effect": "off",
+  "color_chrome_fx_blue": "off"
+}

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "photo": {
+    "size": 1,
+    "quality": 2,
+    "raw_recording": 1,
+    "metering": 3
+  },
+  "movie": {
+    "format": 1,
+    "af": 2,
+    "output_4k": 0
+  },
+  "look": {
+    "v": 1,
+    "name": "X-E3 Everyday",
+    "film_simulation": "Provia",
+    "dynamic_range": "dr_auto",
+    "white_balance": "auto",
+    "high_iso_nr": -2,
+    "highlight": 0,
+    "shadow": 0,
+    "color": 0,
+    "sharpness": 0,
+    "clarity": 0,
+    "grain_roughness": "off",
+    "color_chrome_effect": "off",
+    "color_chrome_fx_blue": "off",
+    "auto_iso1": {
+      "base": 200,
+      "maximum": 6400,
+      "min_shutter_denominator": 125
+    }
+  },
+  "q_menu": [
+    "custom_setting",
+    "iso",
+    "film_simulation",
+    "white_balance",
+    "af_mode",
+    "face_eye",
+    "photometry",
+    "shutter_type",
+    "dynamic_range",
+    "image_quality",
+    "grain_effect",
+    "noise_reduction",
+    "highlight_tone",
+    "shadow_tone",
+    "movie_mode",
+    "mic_level"
+  ],
+  "buttons": {
+    "fn1": "iso",
+    "t_fn1": "af_mode",
+    "t_fn2": "film_simulation",
+    "t_fn3": "white_balance",
+    "t_fn4": "histogram",
+    "ae_l": "ae_lock",
+    "af_l": "af_on",
+    "rear_dial": "custom_setting"
+  },
+  "custom_slots": [
+    "REGGIE.JSN",
+    "TOKYO.JSN",
+    "P800V3.JSN",
+    "P800HARM.JSN",
+    "HIGHEND.JSN",
+    "TRIX400.JSN",
+    "LASTROLL.JSN"
+  ]
+}

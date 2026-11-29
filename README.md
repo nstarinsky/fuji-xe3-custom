@@ -15,6 +15,7 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 | Folder | Purpose | Writes to NOR | When to Use |
 | --- | --- | --- | --- |
 | [**`V1 Standart/`**](V1%20Standart/) | Primary daily FujiMod v19 build (21 mods + 8 recipes + fixed 128 MiB NOR backup) | **No** (completely read-only) | First boot, creating the full `XE3F_001.IMG` backup, and **daily shooting** |
+| [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v46 update (33 mods, rear-dial EV on C, recipe library, settings backup, SD clean, touch menu). See its README for what changed since V1 | **No** (completely read-only) | Daily shooting with the newer features |
 | [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | One-time installer/uninstaller for SD-card autostart in SPI NOR Block 0 | **Yes** (opt-in via `SETTINGS.JSN`) | Once, so the camera boots into FujiMod on a normal **ON** switch without holding buttons (or to roll back to stock) |
 
 ---

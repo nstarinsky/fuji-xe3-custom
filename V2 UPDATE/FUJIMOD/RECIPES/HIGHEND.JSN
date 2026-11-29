@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "High End",
+  "author": "Christophe Schmitt",
+  "source_url": "https://filmsimrecipes.com/project/high-end/",
+  "film_simulation": "Eterna",
+  "dynamic_range": "dr400",
+  "white_balance": "auto",
+  "white_balance_red": 4,
+  "white_balance_blue": -7,
+  "highlight": -2,
+  "shadow": 1,
+  "color": 3,
+  "sharpness": 0,
+  "high_iso_nr": -4,
+  "clarity": 0,
+  "grain_roughness": "strong",
+  "grain_size": "large",
+  "color_chrome_effect": "off",
+  "color_chrome_fx_blue": "off"
+}
