@@ -1,6 +1,6 @@
 # V2 UPDATE (FujiMod v46 for Fujifilm X-E3 1.32)
 
-Second major build for **Fujifilm X-E3 (firmware 1.32)**, following [V1 Standart](../V1%20Standart/) (FujiMod v19). It has **33 mods** (V1: 21), the same 8 recipes, a recipe library file (`RECIPES.DAT`) and the same base camera setup (`SETUP.JSN`).
+Second major build for **Fujifilm X-E3 (firmware 1.32)**, replacing V1 Standart (FujiMod v19). It has **33 mods** (V1: 21), the same 8 recipes, a recipe library file (`RECIPES.DAT`) and the same base camera setup (`SETUP.JSN`).
 
 > [!IMPORTANT]
 > Like V1, this build contains **no SPI NOR writing code**. It runs from the SD card and is read-only with respect to internal flash.
@@ -39,6 +39,52 @@ Second major build for **Fujifilm X-E3 (firmware 1.32)**, following [V1 Standart
 
 ---
 
+## Mods Carried Over from V1 (21)
+
+### Film Simulations, Color & Recipes
+- **`film-sims`** — adds `ETERNA`, `Classic Neg.`, `ETERNA Bleach Bypass`, `Nostalgic Neg.`, `REALA ACE`, `Neutral`, and `Warm Chrome (Leica X)`.
+- **`card-films`** — loads additional custom film profiles from the SD card (`FUJIMOD/FILMS`).
+- **`hide-films`** — hides unused film simulations from the selection menu.
+- **`recipes`** — one-step recipe import from `FUJIMOD/RECIPES/` into custom slots `C1–C7`, including `AUTO UPDATE CUSTOM SETTING` and proper persistence of `I.Q.` settings and `WB SHIFT R/B`.
+- **`tone-steps`** — extended `HIGHLIGHT TONE` and `SHADOW TONE` control with half-step increments.
+- **`color-chrome`** — `Color Chrome Effect` and `Color Chrome FX Blue`.
+- **`film-grain`** — expanded grain size and roughness controls.
+- **`clarity`** — `CLARITY` micro-contrast adjustment.
+- **`noise-reduction`** — extended noise reduction range (down to `-5` / `-6`).
+- **`jpeg-max`** — **`ULTRA FINE`** JPEG quality mode (+ `ULTRA FINE + RAW`).
+
+### Creative Effects
+- **`halation`** — `HALATION` (warm highlight glow) and `MIST` diffusion filter effects.
+- **`film-borders`** — film border overlays (`INSTANT`, 35mm, etc.; global setting).
+- **`date-stamp`** — classic film-camera date imprint (global setting).
+
+### Shooting, AF & Usability
+- **`snap-focus`** — quick zone-focus (`SNAP FOCUS`) at a preset distance.
+- **`af`** — improved AF miss behavior (configured to `last_good` in `SETTINGS.JSN`).
+- **`auto-lever-movie`** — repurposes the `AUTO` lever for instant movie mode switching.
+- **`shutter-sound`** — custom shutter sound control.
+- **`date-folders`** — automatically organizes photos into date-based folders.
+- **`menu-order`** — organizes FujiMod entries cleanly inside the native menu.
+
+### Service & Diagnostics
+- **`internal-data-backup`** — full 128 MiB SPI NOR backup (`134,217,728` bytes) with a fix for the stock X-E3 `flash_read` (`0xc5d5bc`) boundary bug that previously aborted at block 1023/1024.
+- **`boot-source`** — shows the current boot source (SD vs. stock) in the menu.
+
+---
+
+## Preloaded Recipes (`FUJIMOD/RECIPES/`)
+
+1. `TOKYO.JSN` — **Tokyo Summer** (Jamie Chance)
+2. `REGGIE.JSN` — **Reggie's Portra** (Reggie Ballesteros)
+3. `P800V3.JSN` — **Portra 800 v3** (Ritchie Roesch)
+4. `P800HARM.JSN` — **Portra 800 Harm** (Benedicto Hartono)
+5. `TRIX400.JSN` — **Kodak Tri-X 400** (Anders Lindborg)
+6. `HIGHEND.JSN` — **High End** (Christophe Schmitt)
+7. `LASTROLL.JSN` — **Last Summer Roll** (De Luca Emanuele)
+8. `YINYANG.JSN` — **YinYang** (FranksRandomSnaps)
+
+---
+
 ## Installation
 
 1. Use an **SDHC ≤ 32 GB** card formatted as **`FAT32` + `MBR`** (see [SD Card Requirements](../README.md#sd-card-requirements--preparation)).
@@ -50,7 +96,16 @@ Second major build for **Fujifilm X-E3 (firmware 1.32)**, following [V1 Standart
 
 To restore the base setup: **SET UP → IMPORT CAMERA SETUP** (this overwrites C1–C7, the Q menu and Fn buttons).
 
-To revert, put V1's `FMPATCH.BIN` back. The boot files are the same.
+To revert to V1 (FujiMod v19), take its `FMPATCH.BIN` from this repository's git history (commit 66aa30a). The boot files are the same.
+
+---
+
+## Creating a Full 128 MiB Internal Memory Backup
+
+1. Make sure the battery is charged and the SD card has at least 200 MB of free space.
+2. Go to **`SET UP → BACK UP INTERNAL DATA`** and confirm.
+3. Do not power off the camera until **`DONE`** appears on screen (with the image CRC32).
+4. Copy **`XE3F_001.IMG`** (`134,217,728` bytes) from the root of the SD card to a safe location.
 
 ---
 

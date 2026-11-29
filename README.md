@@ -14,7 +14,6 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 
 | Folder | Purpose | Writes to NOR | When to Use |
 | --- | --- | --- | --- |
-| [**`V1 Standart/`**](V1%20Standart/) | Primary daily FujiMod v19 build (21 mods + 8 recipes + fixed 128 MiB NOR backup) | **No** (completely read-only) | First boot, creating the full `XE3F_001.IMG` backup, and **daily shooting** |
 | [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v46 update (33 mods, rear-dial EV on C, recipe library, settings backup, SD clean, touch menu). See its README for what changed since V1 | **No** (completely read-only) | Daily shooting with the newer features |
 | [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | One-time installer/uninstaller for SD-card autostart in SPI NOR Block 0 | **Yes** (opt-in via `SETTINGS.JSN`) | Once, so the camera boots into FujiMod on a normal **ON** switch without holding buttons (or to roll back to stock) |
 
@@ -45,7 +44,7 @@ The camera's **X-Processor Pro Boot ROM** is strict about SD card formatting. If
 > **Do not format the card in-camera after copying FujiMod!** In-camera formatting wipes `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN`, and the `FUJIMOD/` folder (including your settings and recipes). To free up space, delete photos via Playback (`ERASE → ALL FRAMES`) or clear `DCIM/` on your computer.
 
 ### 3. Root File Layout
-Copy all contents from your chosen build folder (`V1 Standart/` or `NOR autoload from SD/`) **directly into the root of the SD card** (not inside a subfolder):
+Copy all contents from your chosen build folder (`V2 UPDATE/` or `NOR autoload from SD/`) **directly into the root of the SD card** (not inside a subfolder):
 
 ```text
 SD_CARD/
@@ -77,8 +76,8 @@ SD_CARD/
 
 ## Recommended Step-by-Step Workflow
 
-### Step 1. First Boot with [`V1 Standart`](V1%20Standart/)
-1. Prepare a `FAT32 + MBR` SD card and copy all files from [`V1 Standart/`](V1%20Standart/) to its root.
+### Step 1. First Boot with [`V2 UPDATE`](V2%20UPDATE/)
+1. Prepare a `FAT32 + MBR` SD card and copy all files from [`V2 UPDATE/`](V2%20UPDATE/) to its root.
 2. Insert the card into the powered-off camera.
 3. Trigger SD boot: **hold `Fn1`**, **press the rear command dial** (click it in), and while holding both, **flip the power switch to `ON`**.
 4. The camera will boot into FujiMod. Verify it is active via **`SET UP → BOOT SOURCE`** (should show SD boot) or by checking for added film simulations (e.g., `CLASSIC Neg.`).
@@ -96,8 +95,8 @@ If you want FujiMod to launch automatically on normal **ON** without holding but
 2. Confirm in `FUJIMOD/AUTOSTRT.TXT` that installation finished with `AFTER INSTALLED` and `RESULT 0`.
 3. Verify that the camera boots FujiMod with the SD card inserted and boots stock without a card.
 
-### Step 4. Switch Back to [`V1 Standart`](V1%20Standart/) for Daily Use
-Once autostart is installed and verified, **replace `FMPATCH.BIN`** on your SD card with [`V1 Standart/FMPATCH.BIN`](V1%20Standart/) (and remove the `sd_autostart` section from `FUJIMOD/SETTINGS.JSN`). That way, your daily card contains no NOR-writing code at all.
+### Step 4. Switch Back to [`V2 UPDATE`](V2%20UPDATE/) for Daily Use
+Once autostart is installed and verified, **replace `FMPATCH.BIN`** on your SD card with [`V2 UPDATE/FMPATCH.BIN`](V2%20UPDATE/) (and remove the `sd_autostart` section from `FUJIMOD/SETTINGS.JSN`). That way, your daily card contains no NOR-writing code at all.
 
 ---
 
@@ -105,7 +104,7 @@ Once autostart is installed and verified, **replace `FMPATCH.BIN`** on your SD c
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |
-| `V1 Standart/FMPATCH.BIN` | `594,444` B | `9d16d3907bf370d81fd4ee6d5ed29f2f634230b281123db27ff99cbe942113a7` |
+| `V2 UPDATE/FMPATCH.BIN` | `853,888` B | `5798e17cc76701ebd79d87a228e5804ec6b54e6d11f717270d2949cf4884eaf5` |
 | `NOR autoload from SD/FMPATCH.BIN` | `602,680` B | `1b2329c826a6c936239fb8c8bd9c3f68f2f18239e1840f33dff06452ffbe5f37` |
 | `ffboot.bin` (identical in both) | `71,680` B | `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db` |
 | `ffsys.bin` (identical in both) | `2,048` B | `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7` |
