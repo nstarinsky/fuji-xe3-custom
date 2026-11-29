@@ -89,7 +89,7 @@ Second major build for **Fujifilm X-E3 (firmware 1.32)**, replacing V1 Standart 
 
 1. Use an **SDHC ≤ 32 GB** card formatted as **`FAT32` + `MBR`** (see [SD Card Requirements](../README.md#sd-card-requirements--preparation)).
 2. Copy everything from this folder to the **root** of the SD card: `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN`, `FUJIMOD/`.
-3. Power on as with V1 (`Fn1` + rear dial press + ON, or normally with NOR autostart).
+3. Power on: **without NOR autostart** hold `Fn1` + press the rear command dial + flip the power switch to `ON`; **with NOR autostart** just turn the camera `ON`.
 
 > [!TIP]
 > **Upgrading from V1 and keeping your settings:** replace only `FMPATCH.BIN` and add `FUJIMOD/RECIPES.DAT`. Leave your existing `FUJIMOD/SETTINGS.JSN` alone.
