@@ -14,8 +14,87 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 
 | Folder | Purpose | Writes to NOR | When to Use |
 | --- | --- | --- | --- |
-| [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v46 update (33 mods, rear-dial EV on C, recipe library, settings backup, SD clean, touch menu). See its README for what changed since V1 | **No** (completely read-only) | Daily shooting with the newer features |
+| [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v48 (35 mods, 12 recipes): see [All Mods](#all-mods) below and its README | **No** (completely read-only) | Daily shooting |
 | [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | One-time installer/uninstaller for SD-card autostart in SPI NOR Block 0 | **Yes** (opt-in via `SETTINGS.JSN`) | Once, so the camera boots into FujiMod on a normal **ON** switch without holding buttons (or to roll back to stock) |
+
+---
+
+## All Mods
+
+✅ = verified on a camera · ⚠️ = experimental / not yet verified on a camera · 🆕 = added or reworked in V2
+
+### Film simulations, color & recipes
+| Mod | What it does |
+| --- | --- |
+| `film-sims` | Extra films: Classic Neg., ETERNA, ETERNA Bleach Bypass, Nostalgic Neg., REALA ACE, Neutral, Warm Chrome |
+| `card-films` | Custom film profiles from the SD card (`FUJIMOD/FILMS`) |
+| `hide-films` | Hide unused films from the picker |
+| `recipes` 🆕 | C1–C7 recipe slots, IMPORT CAMERA SETUP, auto-update, WB shift per WB mode; **RECIPE LIBRARY** (browse `RECIPES.DAT`, save to any slot) ✅ |
+| `tone-steps` | Highlight/Shadow in half steps; Highlight down to −4 |
+| `tone-curve` 🆕 | X100VI-style TONE CURVE screen |
+| `color-chrome` | Color Chrome Effect and FX Blue (software, both CPU cores) |
+| `film-grain` | Grain WEAK/STRONG × SMALL/LARGE |
+| `clarity` | Clarity −5…+5 |
+| `noise-reduction` | Extended NR range |
+| `monochromatic-color` 🆕 | Mono Warm/Cool, Magenta/Green |
+| `jpeg-max` | ULTRA FINE JPEG (+RAW) |
+
+### Effects
+| Mod | What it does |
+| --- | --- |
+| `halation` | Halation and Mist filter |
+| `light-leaks` 🆕 | Film light leaks |
+| `film-borders` | Film borders |
+| `date-stamp` | Film-style date stamp |
+
+### Exposure & ISO
+| Mod | What it does |
+| --- | --- |
+| `d-range-priority` 🆕 | D-Range Priority (AUTO/WEAK/STRONG) |
+| `highlight-meter` 🆕 | HIGHLIGHT metering mode ⚠️ |
+| `es-ext-iso` 🆕 | ISO L100–L160 (and H) on the electronic shutter |
+
+### Focus & live view
+| Mod | What it does |
+| --- | --- |
+| `af` | AF RANGE, AF MISS (last good / hyperfocal), AF SPEED (no measurable gain on X-E3) |
+| `snap-focus` | Zone focus at a preset distance |
+| `focus-peaking` 🆕 | Dual-color peaking, **ZEBRA** 90/95/100%, **FRAME LINES** (2.39/1.85/16:9/9:16/4:5/1:1), red **REC FRAME** ⚠️ |
+| `framing-guideline` 🆕 | Golden ratio, spirals, dynamic symmetry |
+| `surround-view` 🆕 | Semi-transparent surround outside the frame |
+| `aspect-ratio` 🆕 | Extra aspect ratios (5:4, 65:24, …) with matching JPEG/Exif crops |
+
+### Controls
+| Mod | What it does |
+| --- | --- |
+| `controls` 🆕 | Dial/button remapping; front/rear dial fix ✅; **rear dial sets exposure compensation at EV dial C** ✅ |
+| `auto-lever-movie` | AUTO lever as a photo/movie switch |
+| `menu-order` | Mod rows placed in the native menus (PEAKING & ZEBRA page) |
+
+### Video
+| Mod | What it does |
+| --- | --- |
+| `f-log` | F-Log recording |
+| `movie-film` 🆕 | Separate film simulation for movies ⚠️ |
+
+### Service
+| Mod | What it does |
+| --- | --- |
+| `settings-backup` 🆕 | SETTINGS BACKUP (5 slots); **CLEAN SD CARD** (keeps `FUJIMOD` and boot files) ✅; **TOUCH SCREEN SETTING** shortcut ✅; **TOUCH MENU** (tap/swipe menu navigation) ⚠️; diagnostics export (`FUJIMOD/XE3LOG.JSN`) |
+| `internal-data-backup` | Full 128 MiB SPI NOR backup |
+| `boot-source` | Shows SD vs. stock boot |
+| `date-folders` | Date-named DCIM folders |
+| `shutter-sound` | Shutter sound control |
+
+### Research notes (not mods yet)
+- **Movie bitrate and 10/15-minute clip limit** — found as per-mode values in the parameter store: [`source/xe3-movie-bitrate.md`](source/xe3-movie-bitrate.md).
+- **Shutter angle** — v48 logs the movie frame-rate and shutter codes needed to build it.
+
+---
+
+## Source
+
+[`source/`](source/) holds the changes behind V2, relative to [justjake/x70view](https://github.com/justjake/x70view) commit in [`source/BASE-COMMIT.txt`](source/BASE-COMMIT.txt): `x70view-xe3-p2.patch` (tracked files) and `untracked-files.tar.gz` (new files). Apply with `git apply x70view-xe3-p2.patch` and `tar -xzf untracked-files.tar.gz` in a checkout of that commit.
 
 ---
 

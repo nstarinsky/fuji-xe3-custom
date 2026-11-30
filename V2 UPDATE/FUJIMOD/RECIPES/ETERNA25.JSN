@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "Eterna 250D",
+  "film_simulation": "Eterna",
+  "dynamic_range": "dr400",
+  "white_balance": "kelvin",
+  "wb_kelvin": 8700,
+  "white_balance_red": -4,
+  "white_balance_blue": 2,
+  "highlight": 2,
+  "shadow": -0.5,
+  "color": 2,
+  "sharpness": 2,
+  "high_iso_nr": -4,
+  "clarity": 0,
+  "grain_roughness": "strong",
+  "grain_size": "large",
+  "color_chrome_effect": "strong",
+  "color_chrome_fx_blue": "strong",
+  "description": "Added from the owner's recipe list (2026-11-30)."
+}

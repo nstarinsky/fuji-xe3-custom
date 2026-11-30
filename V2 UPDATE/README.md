@@ -1,6 +1,6 @@
-# V2 UPDATE (FujiMod v46 for Fujifilm X-E3 1.32)
+# V2 UPDATE (FujiMod v48 for Fujifilm X-E3 1.32)
 
-Second major build for **Fujifilm X-E3 (firmware 1.32)**, replacing V1 Standart (FujiMod v19). It has **33 mods** (V1: 21), the same 8 recipes, a recipe library file (`RECIPES.DAT`) and the same base camera setup (`SETUP.JSN`).
+Second major build for **Fujifilm X-E3 (firmware 1.32)**, replacing V1 Standart (FujiMod v19). It has **35 mods** (V1: 21), 12 recipes, a recipe library file (`RECIPES.DAT`) and the same base camera setup (`SETUP.JSN`).
 
 > [!IMPORTANT]
 > Like V1, this build contains **no SPI NOR writing code**. It runs from the SD card and is read-only with respect to internal flash.
@@ -36,6 +36,12 @@ Second major build for **Fujifilm X-E3 (firmware 1.32)**, replacing V1 Standart 
 - **color-chrome / clarity:** use both CPU cores. *Experimental.*
 - **af:** AF RANGE, AF MISS (last good / hyperfocal) and an AF SPEED option. Logs show the X-E3's PDAF already finishes in one pass, so FAST/TURBO has nothing to shorten in normal light.
 - **Touch menu:** tap a row to move the cursor, tap again for OK, swipe to scroll, tap the left strip for back. The X-E3 never supported touch in menus. *Experimental, still being calibrated.*
+
+### Added in v47–v48 (video and live view)
+- **`movie-film`** — separate film simulation for movies (MOVIE SET-UP → FILM SIMULATION). *Experimental.*
+- **`focus-peaking`** — dual-color focus peaking in MF, plus **ZEBRA** (90/95/100%), **FRAME LINES** (2.39 / 1.85 / 16:9 / 9:16 / 4:5 / 1:1) and a red **REC FRAME** while recording (AF/MF → FOCUS & SCENE → PEAKING & ZEBRA). *Experimental.*
+- Four new recipes: Eterna 250D, Summer Chrome, Kodachrome 64, Nuve Chrome.
+- AUTO1 MIN ISO was removed from the menu (it had no effect).
 
 ---
 
@@ -111,7 +117,7 @@ To revert to V1 (FujiMod v19), take its `FMPATCH.BIN` from this repository's git
 
 ## Checksums (SHA-256)
 
-- `FMPATCH.BIN` (`853888` B): `5798e17cc76701ebd79d87a228e5804ec6b54e6d11f717270d2949cf4884eaf5`
+- `FMPATCH.BIN` (`877716` B): `e1298a7adb53f511c22edbc71b98a7b4162a03566b797665a96b40eb61872b1a`
 - `ffboot.bin` (`71,680` B): `da43102689e3c8c5193ff3785cddb6949ccd1d0921a95ddc024ad59dfeb632db`
 - `ffsys.bin` (`2,048` B): `7aa79e97c654e533889ecd2570892a05ccd0cd6b5f26aa6d62c214165b90d0c7`
-- `FUJIMOD/RECIPES.DAT`: `65497933e3ca201c446b5be93722a5ebbb65d2ed3be4752465ad747ba20bf198`
+- `FUJIMOD/RECIPES.DAT` (11 recipes): `3a3a1e15afabef2b79753b962a62c3b6041e83d035aed21a2891f9a033c6d805`

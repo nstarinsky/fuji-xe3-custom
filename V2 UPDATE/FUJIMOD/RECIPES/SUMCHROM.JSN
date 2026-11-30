@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "name": "Summer Chrome",
+  "film_simulation": "Classic Chrome",
+  "dynamic_range": "dr400",
+  "white_balance": "auto",
+  "white_balance_red": 5,
+  "white_balance_blue": -6,
+  "highlight": -2,
+  "shadow": -2,
+  "color": 4,
+  "sharpness": 0,
+  "high_iso_nr": -4,
+  "clarity": 0,
+  "grain_roughness": "strong",
+  "grain_size": "large",
+  "color_chrome_effect": "strong",
+  "color_chrome_fx_blue": "strong",
+  "description": "Added from the owner's recipe list (2026-11-30)."
+}
