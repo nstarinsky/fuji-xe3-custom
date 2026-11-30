@@ -87,14 +87,8 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 | `shutter-sound` | Shutter sound control |
 
 ### Research notes (not mods yet)
-- **Movie bitrate and 10/15-minute clip limit** — found as per-mode values in the parameter store: [`source/xe3-movie-bitrate.md`](source/xe3-movie-bitrate.md).
+- **Movie bitrate and 10/15-minute clip limit** — found as per-mode values in the camera's parameter store; a mod is planned.
 - **Shutter angle** — v48 logs the movie frame-rate and shutter codes needed to build it.
-
----
-
-## Source
-
-[`source/`](source/) holds the changes behind V2, relative to [justjake/x70view](https://github.com/justjake/x70view) commit in [`source/BASE-COMMIT.txt`](source/BASE-COMMIT.txt): `x70view-xe3-p2.patch` (tracked files) and `untracked-files.tar.gz` (new files). Apply with `git apply x70view-xe3-p2.patch` and `tar -xzf untracked-files.tar.gz` in a checkout of that commit.
 
 ---
 
