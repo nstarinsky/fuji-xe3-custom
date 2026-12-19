@@ -1,9 +1,9 @@
 # Fuji X-E3 Custom (FujiMod for Fujifilm X-E3 1.32)
 
-Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware 1.32)** for SD-card booting, including a curated set of film recipes and an optional SPI NOR autostart installer.
+[**V3 Preview · FujiMod v132**](V3%20PREVIEW/) adds the latest [39-mod catalog](V3%20PREVIEW/#all-39-mods) and an experimental SD patch for existing users. The AUTO lever no longer forces movie mode. The [V2 package](V2%20UPDATE/) and optional NOR installer are unchanged.
 
 > [!IMPORTANT]
-> Both builds are **strictly for Fujifilm X-E3 running official firmware `1.32`**. Verify your camera's firmware version before proceeding (hold **DISP/BACK** while turning the camera on).
+> All builds are **strictly for Fujifilm X-E3 running official firmware `1.32`**. Verify your camera's firmware version before proceeding (hold **DISP/BACK** while turning the camera on).
 
 > [!CAUTION]
 > **Disclaimer — Use at Your Own Risk:** This is an unofficial, experimental firmware modification not affiliated with or endorsed by Fujifilm. Flashing or running custom firmware — especially modifying internal SPI NOR flash (`NOR autoload from SD`) — carries inherent risks, including data loss, unstable behavior, voiding your warranty, or permanently bricking your camera. **You assume full and sole responsibility for any damage or issues resulting from using these files.** Always create a full 128 MiB NOR backup and keep a tested Recovery SD card before making any changes.
@@ -14,12 +14,13 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 
 | Folder | Purpose | Writes to NOR | When to Use |
 | --- | --- | --- | --- |
-| [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v48 (35 mods, 12 recipes): see [All Mods](#all-mods) below and its README | **No** (completely read-only) | Daily shooting |
+| [**V3 PREVIEW**](V3%20PREVIEW/) | FujiMod v132 · [All 39 mods](V3%20PREVIEW/#all-39-mods) | No installer included | Testing with an existing compatible SD setup |
+| [**`V2 UPDATE/`**](V2%20UPDATE/) | FujiMod v48 (35 mods, 12 recipes): see [V2 mods](#v2-mods) below and its README | **No** (completely read-only) | Daily shooting |
 | [**`NOR autoload from SD/`**](NOR%20autoload%20from%20SD/) | One-time installer/uninstaller for SD-card autostart in SPI NOR Block 0 | **Yes** (opt-in via `SETTINGS.JSN`) | Once, so the camera boots into FujiMod on a normal **ON** switch without holding buttons (or to roll back to stock) |
 
 ---
 
-## All Mods
+## V2 mods
 
 ✅ = verified on a camera · ⚠️ = experimental / not yet verified on a camera · 🆕 = added or reworked in V2
 
@@ -93,6 +94,8 @@ Ready-to-use, hardware-verified **FujiMod** builds for **Fujifilm X-E3 (firmware
 ---
 
 ## SD Card Requirements & Preparation
+
+The full setup instructions below cover V2. For the v132 patch, follow the [V3 update steps](V3%20PREVIEW/#updating).
 
 The camera's **X-Processor Pro Boot ROM** is strict about SD card formatting. If a card does not meet the requirements below, the camera will ignore it and boot stock firmware.
 
