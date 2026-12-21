@@ -1,29 +1,25 @@
-# FujiMod приклади · інструкція з прикладами
+# FujiMod illustrated guide
 
-Порядок встановлення для Fujifilm X-E3 1.32 описано в [розділі Updating](README.md#updating).
+See [Updating](README.md#updating) for installation on Fujifilm X-E3 firmware 1.32. The [project homepage](../README.md#screenshots-and-photo-examples) has the menu screenshot gallery.
 
-## DEPTH на одному кадрі
+## DEPTH on the same photo
 
-У меню **I.Q. → DEPTH → STRENGTH** порівняй **OFF** і **MEDIUM**. На цьому кадрі різницю найкраще видно на освітленій скелі й у фактурі води. Для порівняння використано той самий JPEG.
+In **I.Q. → DEPTH → STRENGTH**, compare **OFF** and **MEDIUM**. Look at the sunlit rock and the texture of the water. Both examples use the same JPEG.
 
-**DEPTH OFF**
-
-![Узбережжя з DEPTH OFF](examples/depth-OFF.jpg)
-
-**DEPTH MEDIUM**
-
-![Те саме узбережжя з DEPTH MEDIUM](examples/depth-MEDIUM.jpg)
+| DEPTH OFF | DEPTH MEDIUM |
+| --- | --- |
+| ![DEPTH OFF](examples/depth-OFF.jpg) | ![DEPTH MEDIUM](examples/depth-MEDIUM.jpg) |
 
 ## AF-C WIDE/TRACKING
 
-Переведи передній перемикач фокуса в **C** і вибери **AF/MF SETTING → AF MODE → WIDE/TRACKING**. Наведи початкову точку на об’єкт і тримай спуск наполовину натиснутим.
+Set the front focus selector to **C**, then select **AF/MF SETTING → AF MODE → WIDE/TRACKING**. Place the initial focus point on the subject and hold the shutter button halfway down.
 
-![Експериментальна рамка в симуляторі v122](examples/afc-v122.gif)
+![Experimental tracking box in the v122 simulator](examples/afc-v122.gif)
 
-Анімація показує експериментальну рамку з v122 на синтетичному об’єкті. Цей приклад ілюструє задум. Поведінка рамки залежить від версії прошивки.
+This animation shows the experimental v122 visual box on a synthetic scene. The overlay and its controls vary by build.
 
-## LAN Gallery на iPhone
+## LAN Gallery on iPhone
 
-1. У **FUJIMOD SETTINGS → LAN GALLERY** вибери **ALL JPEG**, **ALL JPEG+RAF** або відповідний режим **ORDER** для позначених кадрів.
-2. Підключи камеру до роутера через **PC AUTO SAVE SETTING → MANUAL SETUP**. Якщо після **SELECT FROM NETWORK LIST** камера повернеться до зйомки, одразу відкрий галерею. Так на X-E3 відкривався відкладений вибір мереж.
-3. Підключи iPhone до тієї ж мережі й відкрий QR-код **LAN GALLERY** камерою телефона.
+1. In **FUJIMOD SETTINGS → LAN GALLERY**, select an **ALL** or **ORDER** mode with the desired JPEG or JPEG+RAF format. **ORDER** uses photos marked in Image Transfer Order.
+2. Connect the camera to the router with **PC AUTO SAVE SETTING → MANUAL SETUP**. If **SELECT FROM NETWORK LIST** returns to the shooting screen, open the gallery immediately. On the tested X-E3 this brought up the network list.
+3. Connect the iPhone to the same network and scan the **LAN GALLERY** QR code with the phone's camera.

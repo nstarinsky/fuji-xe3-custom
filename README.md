@@ -1,5 +1,87 @@
 # Fuji X-E3 Custom (FujiMod for Fujifilm X-E3 1.32)
 
+## Screenshots and photo examples
+
+These screenshots show simulator sessions from several FujiMod revisions. Menu labels and available options can vary by build.
+
+### DEPTH on the same photo
+
+| DEPTH OFF | DEPTH MEDIUM |
+| --- | --- |
+| ![DEPTH OFF](V3%20PREVIEW/examples/depth-OFF.jpg) | ![DEPTH MEDIUM](V3%20PREVIEW/examples/depth-MEDIUM.jpg) |
+
+### AF-C tracking demo
+
+![Experimental AF-C tracking on a synthetic scene](V3%20PREVIEW/examples/afc-v122.gif)
+
+The animation shows the experimental visual box in the v122 simulator.
+
+### Camera menus
+
+<details><summary>Shooting and Quick Menu</summary>
+
+<img src="V3%20PREVIEW/examples/menus/stock116-iq.png" width="46%" alt="I.Q." title="I.Q."> <img src="V3%20PREVIEW/examples/menus/stock116-live.png" width="46%" alt="Live View" title="Live View">
+
+<img src="V3%20PREVIEW/examples/menus/stock116-q.png" width="46%" alt="Quick Menu" title="Quick Menu"> <img src="V3%20PREVIEW/examples/menus/stock116-setup.png" width="46%" alt="Setup tabs" title="Setup tabs">
+
+</details>
+
+<details><summary>FujiMod Settings and controls</summary>
+
+<img src="V3%20PREVIEW/examples/menus/f5ui-fm.png" width="46%" alt="FujiMod Settings" title="FujiMod Settings"> <img src="V3%20PREVIEW/examples/menus/f5ui-controls.png" width="46%" alt="Controls" title="Controls">
+
+<img src="V3%20PREVIEW/examples/menus/f5ui-lever.png" width="46%" alt="AUTO lever" title="AUTO lever"> <img src="V3%20PREVIEW/examples/menus/f5ui-icons.png" width="46%" alt="Icon settings" title="Icon settings">
+
+<img src="V3%20PREVIEW/examples/menus/f5ui-opacity.png" width="46%" alt="Quick Menu opacity" title="Quick Menu opacity"> <img src="V3%20PREVIEW/examples/menus/f5ui-backup.png" width="46%" alt="Backup settings" title="Backup settings">
+
+</details>
+
+<details><summary>Recipes and custom slots</summary>
+
+<img src="V3%20PREVIEW/examples/menus/lib105final-library.png" width="46%" alt="Recipe Library" title="Recipe Library"> <img src="V3%20PREVIEW/examples/menus/lib105final-page2.png" width="46%" alt="Recipe details" title="Recipe details">
+
+<img src="V3%20PREVIEW/examples/menus/lib105final-slots.png" width="46%" alt="Custom slots" title="Custom slots"> <img src="V3%20PREVIEW/examples/menus/lib105final-confirm.png" width="46%" alt="Save confirmation" title="Save confirmation">
+
+</details>
+
+<details><summary>DEPTH controls</summary>
+
+<img src="V3%20PREVIEW/examples/menus/depthmenu-depth.png" width="46%" alt="DEPTH in I.Q." title="DEPTH in I.Q."> <img src="V3%20PREVIEW/examples/menus/depthmenu-page.png" width="46%" alt="DEPTH settings" title="DEPTH settings">
+
+<img src="V3%20PREVIEW/examples/menus/depthmenu-choices.png" width="46%" alt="Strength choices" title="Strength choices"> <img src="V3%20PREVIEW/examples/menus/depthmenu-medium.png" width="46%" alt="MEDIUM strength" title="MEDIUM strength">
+
+</details>
+
+<details><summary>Autofocus and playback</summary>
+
+<img src="V3%20PREVIEW/examples/menus/finalmenu-af.png" width="46%" alt="AF/MF menu" title="AF/MF menu"> <img src="V3%20PREVIEW/examples/menus/finalmenu-box.png" width="46%" alt="Experimental AF-C visual box" title="Experimental AF-C visual box">
+
+</details>
+
+<details><summary>RAW conversion</summary>
+
+<img src="V3%20PREVIEW/examples/menus/raw105final-playmenu.png" width="46%" alt="Playback menu" title="Playback menu"> <img src="V3%20PREVIEW/examples/menus/raw105final-conversion.png" width="46%" alt="RAW conversion" title="RAW conversion">
+
+<img src="V3%20PREVIEW/examples/menus/raw105final-preview.png" width="46%" alt="Conversion preview" title="Conversion preview">
+
+</details>
+
+<details><summary>Wi-Fi transfer and LAN Gallery</summary>
+
+<img src="V3%20PREVIEW/examples/menus/wifi105final-playmenu.png" width="46%" alt="Image transfer menu" title="Image transfer menu"> <img src="V3%20PREVIEW/examples/menus/wifi105final-pick.png" width="46%" alt="File format" title="File format">
+
+<img src="V3%20PREVIEW/examples/menus/wifi105final-selected.png" width="46%" alt="Selected images" title="Selected images">
+
+</details>
+
+<details><summary>LAN Gallery settings</summary>
+
+<img src="V3%20PREVIEW/examples/menus/lan115-fm.png" width="46%" alt="FujiMod Settings" title="FujiMod Settings"> <img src="V3%20PREVIEW/examples/menus/lan115-armed.png" width="46%" alt="LAN selection" title="LAN selection">
+
+</details>
+
+[Read the illustrated guide](V3%20PREVIEW/Guide.md)
+
 [**FujiMod v133 source update**](Source/) contains the source patch and its base revision. The downloadable V3 Preview below is v132.
 
 [**V3 Preview · FujiMod v132**](V3%20PREVIEW/) adds the latest [39-mod catalog](V3%20PREVIEW/#all-39-mods) and an experimental SD patch for existing users. The AUTO lever no longer forces movie mode. The [V2 package](V2%20UPDATE/) and optional NOR installer are unchanged.
