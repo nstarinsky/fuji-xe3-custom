@@ -1,5 +1,7 @@
 # V3 Preview · FujiMod v132 for X-E3 1.32
 
+[**Інструкція з фото та прикладами**](Guide.md) · DEPTH, AF-C та LAN Gallery.
+
 **Experimental SD patch for existing FujiMod users.** The build passed an offline image check. This revision has not been tested on a physical camera. Keep your previous working patch and settings. The older [V2 package](../V2%20UPDATE/) remains available.
 
 ## AUTO lever
