@@ -1,5 +1,7 @@
 # Fuji X-E3 Custom (FujiMod for Fujifilm X-E3 1.32)
 
+[**FujiMod v133 source update**](Source/) contains the source patch and its base revision. The downloadable V3 Preview below is v132.
+
 [**V3 Preview · FujiMod v132**](V3%20PREVIEW/) adds the latest [39-mod catalog](V3%20PREVIEW/#all-39-mods) and an experimental SD patch for existing users. The AUTO lever no longer forces movie mode. The [V2 package](V2%20UPDATE/) and optional NOR installer are unchanged.
 
 > [!IMPORTANT]
