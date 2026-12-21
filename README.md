@@ -10,12 +10,6 @@ These screenshots show simulator sessions from several FujiMod revisions. Menu l
 | --- | --- |
 | ![DEPTH OFF](V3%20PREVIEW/examples/depth-OFF.jpg) | ![DEPTH MEDIUM](V3%20PREVIEW/examples/depth-MEDIUM.jpg) |
 
-### AF-C tracking demo
-
-![Experimental AF-C tracking on a synthetic scene](V3%20PREVIEW/examples/afc-v122.gif)
-
-The animation shows the experimental visual box in the v122 simulator.
-
 ### Camera menus
 
 <details><summary>Shooting and Quick Menu</summary>
